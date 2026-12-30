@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusForge | Forge your focus, master your time</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f131d;--deep:#0a0e18;--panel:#171b26;--card:#1c1f2a;--row:#262a35;--bar:#313540;--line:#4a4455;--text:#dfe2f1;--mute:#ccc3d8;--lav:#d2bbff;--blue:#adc6ff;--grad:linear-gradient(135deg,#7c3aed,#2563eb)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:65px;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:15px/1.6 'Instrument Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+svg{flex:none;fill:currentColor}
+h1,h2,h3,h4,.big{font-family:'Plus Jakarta Sans',sans-serif}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.11;font-weight:800;letter-spacing:-1.5px}
+h2{font-size:clamp(28px,3.5vw,40px);line-height:1.2;letter-spacing:-.8px}
+h3{font-size:20px;line-height:28px;font-weight:600}
+h4{font-size:16px;font-weight:600}
+p{color:var(--mute)}
+.lead{font-size:18px;line-height:28px}
+.wrap{max-width:1280px;margin:auto;padding:0 24px}
+section{padding:96px 0;border-top:1px solid var(--line);position:relative}
+.alt{background:var(--deep)}
+.intro{max-width:672px;margin-bottom:32px;display:grid;gap:8px}
+.mono{font:500 12px/16px 'Source Code Pro',monospace}
+.small{font-size:12px;font-weight:600;color:var(--mute)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.start{justify-content:flex-start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:12px;border:1px solid transparent;font:600 15px/20px 'Instrument Sans',sans-serif;color:#fff;cursor:pointer;background:var(--grad)}
+.ghost{background:var(--panel);border-color:var(--line);color:var(--text)}
+.audit{background:#fde68a;color:#1c1400}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.logo{display:flex;align-items:center;gap:8px;font:600 20px 'Plus Jakarta Sans',sans-serif}
+.mark{width:36px;height:36px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff}
+header{position:sticky;top:0;z-index:5;background:#0a0e18f2;border-bottom:1px solid var(--line)}
+header .wrap{height:64px}
+nav{display:flex;gap:32px;font-size:13px;font-weight:500;color:var(--mute)}
+#menu{display:none;background:none;border:0;color:var(--text);font-size:24px}
+.hero{border:0;overflow:hidden}
+.hero:before{content:"";position:absolute;width:620px;height:380px;left:25%;top:-96px;background:linear-gradient(90deg,#7c3aed33,#2563eb33);filter:blur(64px);border-radius:50%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;position:relative}
+.two>*,.dash>*,.mid>*{min-width:0}
+.copy{display:grid;gap:24px}
+.actions{display:flex;flex-wrap:wrap;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.preview{background:var(--panel);border-radius:20px;padding:24px;display:grid;gap:16px}
+.top{border-bottom:1px solid var(--line);padding-bottom:16px;flex-wrap:wrap}
+.ring{width:44px;height:44px;border-radius:50%;background:conic-gradient(#7c3aed 67%,var(--bar) 0);display:grid;place-items:center}
+.ring span{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.mid{display:grid;grid-template-columns:7fr 5fr;gap:16px;align-items:start}
+.stack{display:grid;gap:8px;align-content:start}
+.task{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--row);border-radius:12px;padding:10px;font-size:13px}
+.task input{width:16px;height:16px;accent-color:#7c3aed}
+.task .t{flex:1}
+.task input:checked+.t{text-decoration:line-through;color:var(--mute)}
+.pill{font-size:12px;font-weight:600;border-radius:99px;padding:1px 9px}
+.high{background:#93000a;color:#ffdad6}.med{background:#78350f;color:#fde68a}.low{background:#0566d9;color:#e6ecff}.done{background:#064e3b;color:#a7f3d0}
+.chart{display:flex;gap:6px;align-items:flex-end;text-align:center}
+.chart div{flex:1;font-size:12px;color:var(--mute)}
+.chart i{display:block;height:var(--h);background:var(--bar);border-radius:8px;margin-bottom:4px}
+.chart .on i{background:linear-gradient(0deg,#7c3aed,#2563eb)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.three .box{padding:24px;display:grid;gap:16px;align-content:start}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--row);display:grid;place-items:center;color:var(--lav)}
+.num{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:600 14px 'Source Code Pro',monospace}
+.dash{display:grid;grid-template-columns:3fr 9fr;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+aside{background:var(--card);border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+aside .item{padding:8px 12px;border-radius:12px;display:flex;gap:10px;align-items:center;color:var(--mute)}
+aside .item.on{background:#7c3aed;color:#ede0ff}
+.user{margin-top:auto;background:var(--row);border-radius:16px;padding:12px}
+.main{padding:24px;display:grid;gap:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.big{font-size:28px;font-weight:700}
+.mini{background:var(--deep);border-radius:16px}
+.cta{background:linear-gradient(90deg,#7c3aed,#2563eb);border-radius:20px;padding:64px 24px;text-align:center;display:grid;gap:24px;justify-items:center}
+.cta p{color:#fff;max-width:660px}
+footer{background:var(--deep);border-top:1px solid var(--line);padding:48px 0;font-size:13px;color:var(--mute)}
+footer .row{flex-wrap:wrap;gap:24px}
+.social a{width:36px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:12px;display:grid;place-items:center}
+.copyr{border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
+dialog{margin:auto;width:min(420px,92vw);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:24px}
+dialog::backdrop{background:#000a}
+dialog form{display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-size:13px}
+dialog input{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--text);font:inherit}
+.hp{position:absolute;left:-9999px}
+@media(max-width:1024px){.two,.dash,.hero .mid{grid-template-columns:1fr}aside{display:none}.main .mid{grid-template-columns:1fr}}
+@media(max-width:768px){
+section{padding:64px 0}.three,.stats,.mid,.hero .mid{grid-template-columns:1fr}
+#menu{display:block}
+header nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--deep);flex-direction:column;padding:24px;gap:16px}
+header nav.open{display:flex}
+header .auth{display:none}
+.main,.preview{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="home">
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="logo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.5"/><path d="M10 1.700v2.500M10 15.800v2.500M1.700 10h2.500M15.800 10h2.500" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></symbol>
+ <symbol id="arrow" viewBox="0 0 18 18"><path d="M12.1 9.750H3v-1.500h9.100L7.900 4 9 3l6 6-6 6-1.100-1z"/></symbol>
+ <symbol id="verified" viewBox="0 0 24 24"><path d="M23 12l-2.400-2.800.3-3.700-3.600-.8L15.400 1.500 12 3 8.600 1.500 6.700 4.700l-3.600.8.3 3.700L1 12l2.400 2.800-.3 3.700 3.600.8 1.900 3.200L12 21l3.400 1.500 1.900-3.200 3.600-.8-.3-3.700zm-13 5l-4-4 1.400-1.400L10 14.200l6.600-6.600L18 9z" fill-opacity=".9"/></symbol>
+ <symbol id="checklist" viewBox="0 0 22 22"><path d="M5.100 17.400l-3.300-3.200 1.300-1.300 2 1.900 3.900-3.900 1.200 1.300zm0-7.300L1.800 6.800l1.300-1.300 2 2L9 3.600l1.200 1.300zm6.800 5.500v-1.800h8.300v1.800zm0-7.400V6.400h8.300v1.800z"/></symbol>
+ <symbol id="flag" viewBox="0 0 24 24"><path d="M14.400 6L14 4H5v17h2v-7h5.600l.4 2h7V6zm3.600 8h-4l-.4-2H7V6h5.400l.4 2H18z"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm.5-13H11v6l5.200 3.200.8-1.300-4.500-2.700z"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4a2 2 0 00-2 2v16a2 2 0 002 2h16a2 2 0 002-2V5a2 2 0 00-2-2zm0 18H4V8h16z"/></symbol>
+ <symbol id="bars" viewBox="0 0 22 22"><path d="M14.700 18.300v-6.400h3.600v6.400zm-5.500 0V3.700h3.600v14.6zm-5.500 0V8.300h3.600v10z"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v9"/></g><circle cx="12" cy="12" r="2"/></symbol>
+ <symbol id="trend" viewBox="0 0 24 24"><path d="M3.400 18L2 16.600l7.400-7.450 4 4L18.600 8H16V6h6v6h-2V9.400L13.400 16l-4-4z"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><path d="M13 9V3h8v6zM3 13V3h8v10zm10 8V11h8v10zM3 21v-6h8v6z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header><div class="wrap row">
+ <a class="logo" href="#home"><span class="mark"><svg width="20" height="20"><use href="#logo"/></svg></span>FocusForge</a>
+ <nav id="nav"><a href="#home" style="color:var(--text)">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#about">About</a></nav>
+ <div class="row auth"><a class="btn" style="background:none;color:var(--mute)" href="#">Login</a><a class="btn" href="#start">Get Started</a></div>
+ <button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap two">
+ <div class="copy">
+  <h1>Forge Your Focus.<br>Master Your Time.</h1>
+  <p class="lead">Take control of your day with FocusForge. Organise tasks, manage deadlines and track your progress — all in one smart productivity workspace.</p>
+  <div class="actions">
+   <a class="btn" href="#start">Get Started <svg width="18" height="18"><use href="#arrow"/></svg></a>
+   <a class="btn ghost" href="#features">Explore Features</a>
+   <a class="btn audit" data-audit href="#start">Get free audit</a>
+  </div>
+  <p class="row start" style="font-size:13px"><svg width="18" height="18" style="color:var(--lav)"><use href="#verified"/></svg>Built for students, creators and ambitious minds.</p>
+ </div>
+ <div class="box preview">
+  <div class="row top">
+   <div><h3>Good morning, Alex!</h3><p style="font-size:13px">Wednesday, Dec 30</p></div>
+   <div class="box row" style="padding:8px 14px"><div style="text-align:right"><div class="small">Tasks completed</div><div class="mono">8/12</div></div><div class="ring"><span class="mono">67%</span></div></div>
+  </div>
+  <div class="mid">
+   <div class="box stack" style="border:0">
+    <div class="row"><h4>Today's Tasks</h4><span class="mono" style="color:var(--lav)">4 left</span></div>
+    <label class="task"><input type="checkbox"><span class="t">Submit CS302 Neural Net Lab</span><span class="pill high">High</span></label>
+    <label class="task"><input type="checkbox"><span class="t">Finalize Sprint API Spec</span><span class="pill high">High</span></label>
+    <label class="task"><input type="checkbox"><span class="t">Review Figma Prototype</span><span class="pill med">Medium</span></label>
+    <label class="task"><input type="checkbox" checked><span class="t">Morning Focus Block</span><span class="pill done">Done</span></label>
+   </div>
+   <div class="stack" style="gap:16px">
+    <div class="box stack" style="border:0;font-size:13px"><h4>Upcoming Deadlines</h4>
+     <div class="row">Thesis Draft<span class="mono" style="color:#ffb4ab">Today 5 PM</span></div>
+     <div class="row">Hackathon Pitch<span class="mono" style="color:var(--blue)">Jan 02</span></div></div>
+    <div class="box stack" style="border:0"><div class="row" style="font-size:13px">Weekly Output<span class="mono" style="color:#10b981">+18%</span></div>
+     <div class="chart"><div style="--h:28px"><i></i>M</div><div style="--h:40px"><i></i>T</div><div class="on" style="--h:56px"><i></i>W</div><div style="--h:36px"><i></i>T</div><div style="--h:48px"><i></i>F</div><div style="--h:24px"><i></i>S</div><div style="--h:32px"><i></i>S</div></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="alt" id="features"><div class="wrap">
+ <div class="intro"><h2>Everything You Need to Stay Ahead.</h2><p class="lead">One workspace. Complete control over your productivity.</p></div>
+ <div class="three">
+  <article class="box"><span class="ico"><svg width="22" height="22"><use href="#checklist"/></svg></span><div><h4>Smart Task Management</h4><p>Create, organise, edit and manage your tasks effortlessly.</p></div></article>
+  <article class="box"><span class="ico"><svg width="22" height="22"><use href="#flag"/></svg></span><div><h4>Priority Control</h4><p>Identify important work using High, Medium and Low priority labels.</p></div></article>
+  <article class="box"><span class="ico" style="color:var(--blue)"><svg width="22" height="22"><use href="#clock"/></svg></span><div><h4>Deadline Tracking</h4><p>Keep track of assignments, projects and upcoming deadlines.</p></div></article>
+  <article class="box"><span class="ico" style="color:var(--blue)"><svg width="22" height="22"><use href="#calendar"/></svg></span><div><h4>Daily Planning</h4><p>Organise your daily schedule and stay focused on what matters.</p></div></article>
+  <article class="box"><span class="ico"><svg width="22" height="22"><use href="#bars"/></svg></span><div><h4>Progress Tracking</h4><p>Monitor completed tasks and visualise your productivity progress.</p></div></article>
+  <article class="box"><span class="ico" style="color:var(--blue)"><svg width="22" height="22"><use href="#target"/></svg></span><div><h4>Focus Workspace</h4><p>Reduce distractions and concentrate on your most important goals.</p></div></article>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="intro"><h2>Your Productivity Journey<br>in 3 Simple Steps.</h2></div>
+ <div class="three">
+  <article class="box"><div class="row"><span class="num">1</span><svg width="24" height="24" style="color:var(--lav)"><use href="#checklist"/></svg></div><div><h3>Add Your Tasks</h3><p>Create tasks, assignments and personal goals in seconds.</p></div></article>
+  <article class="box"><div class="row"><span class="num">2</span><svg width="24" height="24" style="color:var(--blue)"><use href="#flag"/></svg></div><div><h3>Prioritise Your Day</h3><p>Set deadlines and priorities to identify what deserves your attention.</p></div></article>
+  <article class="box"><div class="row"><span class="num">3</span><svg width="24" height="24" style="color:#10b981"><use href="#trend"/></svg></div><div><h3>Track Your Progress</h3><p>Complete your tasks and watch your productivity grow.</p></div></article>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <div class="intro"><h2>Your Entire Day. One<br>Powerful Dashboard.</h2><p class="lead">See everything that matters at a glance. FocusForge brings your tasks, deadlines and progress together in one organised workspace.</p></div>
+ <div class="dash">
+  <aside>
+   <div class="logo" style="font-size:16px;margin-bottom:12px"><span class="mark" style="width:28px;height:28px;border-radius:8px"><svg width="14" height="14"><use href="#logo"/></svg></span>FocusForge</div>
+   <div class="item on"><svg width="18" height="18"><use href="#grid"/></svg>Overview</div>
+   <div class="item"><svg width="18" height="18"><use href="#clock"/></svg>Today's Tasks<span class="pill" style="margin-left:auto;background:var(--bar)">4</span></div>
+   <div class="item"><svg width="18" height="18"><use href="#calendar"/></svg>Deadlines</div>
+   <div class="item"><svg width="18" height="18"><use href="#bars"/></svg>Analytics</div>
+   <div class="user row start"><span class="num" style="width:32px;height:32px;font-size:12px">AX</span><div>Alex Rivera<br><span class="small">CS &amp; Product</span></div></div>
+  </aside>
+  <div class="main">
+   <div class="stats">
+    <div class="box"><div class="small">Completion Rate</div><div class="row"><span class="big">67%</span><span class="mono" style="color:#10b981">+12% wk</span></div></div>
+    <div class="box"><div class="small">Tasks Completed</div><div class="row"><span class="big">8 / 12</span><span class="small">Today</span></div></div>
+    <div class="box"><div class="small">Next Deadline</div><div class="row"><span class="big">5:00 PM</span><span class="small" style="color:#ffb4ab">Thesis Draft</span></div></div>
+   </div>
+   <div class="mid">
+    <div class="box stack"><div class="row"><h4>Today's Tasks</h4><span class="small">Click to toggle</span></div>
+     <label class="task"><input type="checkbox"><span class="t">Submit CS302 Neural Net Lab</span><span class="mono">Due 4:00 PM</span><span class="pill high">High</span></label>
+     <label class="task"><input type="checkbox"><span class="t">Prepare Q1 Sprint Roadmap</span><span class="mono">Due 6:30 PM</span><span class="pill med">Medium</span></label>
+     <label class="task"><input type="checkbox"><span class="t">Refactor Auth Middleware</span><span class="mono">Tomorrow</span><span class="pill low">Low</span></label>
+     <label class="task"><input type="checkbox" checked><span class="t">Database Schema Migration</span><span class="mono">9:30 AM</span><span class="pill done">Completed</span></label>
+    </div>
+    <div class="stack" style="gap:16px">
+     <div class="box stack"><div class="row"><h4>Weekly Productivity</h4><span class="mono" style="color:var(--lav)">42 tasks</span></div>
+      <div class="chart"><div style="--h:48px"><i></i>Mon</div><div style="--h:64px"><i></i>Tue</div><div class="on" style="--h:96px"><i></i>Wed</div><div style="--h:56px"><i></i>Thu</div><div style="--h:80px"><i></i>Fri</div><div style="--h:32px"><i></i>Sat</div><div style="--h:40px"><i></i>Sun</div></div></div>
+     <div class="box stack"><h4>Upcoming Tasks</h4>
+      <div class="task row">Algorithms Problem Set 5<span class="mono" style="color:var(--blue)">Jan 01</span></div>
+      <div class="task row">Hackathon Demo Deck<span class="mono" style="color:var(--lav)">Jan 02</span></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <div class="intro"><h2>Less Chaos. More Progress.</h2></div>
+ <div class="three">
+  <article class="box"><div class="box mini row"><span class="row"><svg width="20" height="20" style="color:#ffb4ab"><use href="#clock"/></svg>Final Essay</span><span class="mono" style="color:#ffb4ab">Due in 2h</span></div><div><h3>Never Miss a Deadline</h3><p>Keep upcoming assignments and important dates organised.</p></div></article>
+  <article class="box"><div class="box mini row"><span class="row"><svg width="20" height="20" style="color:var(--lav)"><use href="#target"/></svg>Deep Work</span><span class="pill high">High</span></div><div><h3>Focus on What Matters</h3><p>Prioritise tasks and spend time on meaningful work.</p></div></article>
+  <article class="box"><div class="box mini row"><span class="row"><svg width="20" height="20" style="color:#10b981"><use href="#trend"/></svg>Weekly Streak</span><span class="mono" style="color:#10b981">12 days</span></div><div><h3>Visualise Your Growth</h3><p>Understand your progress and celebrate completed goals.</p></div></article>
+ </div>
+</div></section>
+
+<section id="start"><div class="wrap"><div class="cta">
+ <h2>Your Time Is Valuable.<br>Start Using It Better.</h2>
+ <p class="lead">Turn scattered tasks into organised progress. Start building better productivity habits with FocusForge.</p>
+ <div class="actions" style="justify-content:center">
+  <a class="btn" style="background:var(--deep)" href="#">Get Started for Free <svg width="18" height="18"><use href="#arrow"/></svg></a>
+  <a class="btn audit" data-audit href="#start">Get free audit</a>
+ </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="row">
+  <div><a class="logo" href="#home" style="color:var(--text)"><span class="mark" style="width:32px;height:32px"><svg width="16" height="16"><use href="#logo"/></svg></span>FocusForge</a><div style="margin-top:8px">Your personal workspace for smarter productivity.</div></div>
+  <nav style="flex-wrap:wrap;gap:24px"><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a><a href="#start">Contact</a></nav>
+  <div class="row social"><a href="#" aria-label="FocusForge on X">𝕏</a><a href="#" aria-label="FocusForge on GitHub">GH</a><a href="#" aria-label="FocusForge on LinkedIn"><b>in</b></a></div>
+ </div>
+ <div class="copyr">© 2026 FocusForge. All rights reserved.</div>
+</div></footer>
+
+<dialog id="lead">
+ <form id="form">
+  <h3>Your free audit</h3>
+  <p>Share your details to request your audit.</p>
+  <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+  <label>Mobile number<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" title="10-digit Indian mobile number" autocomplete="tel-national"></label>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn">Request free audit</button>
+  <p id="msg" role="status"></p>
+  <button class="btn ghost" type="button" id="close">Cancel</button>
+ </form>
+</dialog>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKZRI0iQT1mRz1YgdKO2Dov1aPieLDCzdwNRAgtBuhEnD0zcUbPP6JNndNJlbQtbVaCg/exec";
+const $ = id => document.getElementById(id);
+
+$("menu").onclick = () => $("menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
+$("nav").onclick = () => $("nav").classList.remove("open");
+
+document.querySelectorAll("[data-audit]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  $("msg").textContent = "";
+  $("lead").showModal();
+}));
+$("close").onclick = () => $("lead").close();
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const button = e.target.querySelector("button");
+  button.disabled = true;
+  $("msg").textContent = "Saving your details…";
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(new FormData(e.target)) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+    e.target.reset();
+    $("msg").textContent = "Request received.";
+  } catch (err) {
+    $("msg").textContent = "Your details weren't saved. Please try again.";
+  }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>
